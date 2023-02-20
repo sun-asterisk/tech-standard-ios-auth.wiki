@@ -1,5 +1,3 @@
-# CredentialAuth - Swift Package
-
 CredentialAuth is a Swift package that provides a simple way to handle authentication and token management.
 
 ## Features
