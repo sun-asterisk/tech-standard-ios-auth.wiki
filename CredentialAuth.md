@@ -6,7 +6,7 @@ CredentialAuth is a Swift package that provides a simple way to handle authentic
 - [Logout the user](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#logout-the-user)
 - [Get the current authentication token (refresh token if it expires)](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#get-the-current-authentication-token-refresh-token-if-it-expires)
 - [Get the current authentication token](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#get-the-current-authentication-token)
-- Get the current authenticated user
+- [Get the current authenticated user](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#get-the-current-authenticated-user)
 
 ```mermaid
 classDiagram
@@ -269,12 +269,6 @@ sequenceDiagram
 func getToken() -> AuthToken?
 ```
 
-#### Declaration
-
-```swift
-func getToken() -> AuthToken?
-```
-
 #### Return Value
 
 An optional object conforming to the `AuthToken` protocol, return `nil` if no authentication token is available.
@@ -282,3 +276,29 @@ An optional object conforming to the `AuthToken` protocol, return `nil` if no au
 #### Discussion
 
 The purpose of the function is to retrieve the authentication token, represented by a conforming type to the `AuthToken` protocol. The function returns the authentication token to the caller, which can then be used to make authenticated requests.
+
+--- 
+
+### Get the current authenticated user
+
+#### Sequence diagram
+
+```mermaid
+sequenceDiagram
+  participant iOSApp
+  iOSApp->>iOSApp: returns the saved user
+```
+
+#### Declaration
+
+```swift
+func getUser() -> Codable?
+```
+
+#### Return Value
+
+The saved user that conforms to the `Codable` protocol.
+
+#### Discussion
+
+The purpose of the function is to retrieve the saved user information. If a user has been saved, the function returns the saved user as an optional `Codable` object. If a user has not been saved, the function returns `nil`.
