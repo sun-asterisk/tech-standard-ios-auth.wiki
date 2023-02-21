@@ -163,8 +163,8 @@ classDiagram
 sequenceDiagram
   participant iOSApp
   participant Server
-  iOSApp->>+Server: sends login request
-  Server-->>-iOSApp: sends response with token/user
+  iOSApp->>+Server: Request: login(credential)
+  Server-->>-iOSApp: OK(token/user)
   iOSApp->>iOSApp: saves token/user <br/> updates sign-in state
 ```
 
@@ -201,8 +201,8 @@ func login(credential: [String: Any]) -> Observable<Void>
 sequenceDiagram
   participant iOSApp
   participant Server
-  iOSApp->>+Server: sends logout request
-  Server-->>-iOSApp: sends response
+  iOSApp->>+Server: Request: logout(credential)
+  Server-->>-iOSApp: OK
   iOSApp->>iOSApp: removes token/user <br/> updates sign-out state
 ```
 
@@ -246,8 +246,8 @@ sequenceDiagram
   alt token not expired
     iOSApp->>iOSApp: returns token
   else toked expired
-    iOSApp->>+Server: sends refresh token request
-    Server-->>-iOSApp: sends response with token
+    iOSApp->>+Server: Request: refresh-token(refreshToken)
+    Server-->>-iOSApp: OK(token)
     iOSApp->>iOSApp: saves and returns token
   end
 ```
