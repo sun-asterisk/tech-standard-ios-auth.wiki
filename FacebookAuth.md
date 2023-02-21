@@ -6,7 +6,7 @@ A simple and efficient Swift library for Facebook Login in iOS. The class makes 
 - [Login Facebook](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#login-facebook)
 - [Logout Facebook and Firebase Authentication](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#logout-facebook-and-firebase-authentication)
 - [Get the Facebook Access Token of the currently logged-in user](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#get-the-facebook-access-token-of-the-currently-logged-in-user)
-- [Fetches the user's information from Facebook](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth/_edit#fetches-the-users-information-from-facebook)
+- [Fetches the user's information from Facebook](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#fetches-the-users-information-from-facebook)
 - [Sets the delegate for a given Facebook login button (with Firebase Authentication)](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#sets-the-delegate-for-a-given-facebook-login-button-with-firebase-authentication)
 - [Sets the delegate for a given Facebook login button](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#sets-the-delegate-for-a-given-facebook-login-button)
 - [Removes the delegate for a given Facebook login button](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#removes-the-delegate-for-a-given-facebook-login-button)
