@@ -2,7 +2,7 @@ A simple and efficient Swift library for Facebook Login in iOS. The class makes 
 
 ## Features
 
-- Login Facebook and Firebase Authentication
+- [Login Facebook and Firebase Authentication](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#login-facebook-and-firebase-authentication)
 - Login Facebook
 - Logout Facebook and Firebase Authentication
 - Get the Facebook Access Token of the currently logged-in user
@@ -130,7 +130,7 @@ sequenceDiagram
 
 #### Declaration
 
-```
+```swift
 func login(
     permissions: [Permission],
     fields: String,
@@ -152,3 +152,17 @@ func login(
 #### Discussion
 
 This function uses the Facebook SDK to initiate the login flow and presents the login dialog to the user. After the user grants the permissions, the function logs in to Firebase Authentication and retrieves the user’s auth data and additional fields and returns them in the completion handler. The completion handler is optional and will only be called if provided. The function should be called when the user wants to log in to the app using their Facebook account.
+
+#### Overload methods
+
+```swift
+func login(permissions: [Permission],
+           fields: String,
+           viewController: UIViewController?) async -> Result<(AuthDataResult, [String: Any]?), Error>
+func login(permissions: [Permission],
+           fields: String,
+           viewController: UIViewController?) -> AnyPublisher<(AuthDataResult, [String: Any]?), Error>
+func login(permissions: [Permission],
+           fields: String,
+           viewController: UIViewController?) -> Observable<(AuthDataResult, [String: Any]?)>
+```
