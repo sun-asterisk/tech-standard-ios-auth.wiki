@@ -180,7 +180,7 @@ sequenceDiagram
   participant Facebook
   iOSApp->>+Facebook: Request: login(permissions)
   Facebook-->>-iOSApp: OK
-  iOSApp->>+Facebook: Request: user info
+  iOSApp->>+Facebook: Request: get-user-info
   Facebook-->>-iOSApp: OK(user info)
   iOSApp->>iOSApp: updates sign-in state <br/> returns user info
 ```
@@ -275,3 +275,45 @@ An `AccessToken` object, which holds the user’s access token. If the user is n
 #### Discussion
 
 This function is used to retrieve the user’s access token. The function should be called when the user is logged in successfully.
+
+---
+
+### Fetches the user's information from Facebook
+
+#### Sequence diagram
+
+```mermaid
+sequenceDiagram
+  participant iOSApp
+  participant Facebook
+  iOSApp->>+Facebook: Request: get-user-info
+  Facebook-->>-iOSApp: OK(user info)
+  iOSApp->>iOSApp: returns user info
+```
+
+#### Declaration
+
+```swift
+func getUserInfo(
+    fields: String,
+    completion: @escaping (Result<[String : Any]?, Error>) -> Void
+)
+```
+
+#### Parameters
+
+- `fields`: A comma-separated string of fields to be returned in the response from Facebook’s Graph API. ([Reference](https://developers.facebook.com/docs/graph-api/reference/v3.2/user))
+
+- `completion`: A completion handler that gets called after the user’s information has been retrieved.
+
+#### Discussion
+
+This function uses the Facebook SDK to make a request to the Facebook Graph API to fetch the user’s information based on the fields provided and returns the data in the completion handler. The completion handler is mandatory and should be provided to handle the response, the function should be called when the user is logged in successfully.
+
+#### Overload methods
+
+```swift
+func getUserInfo(fields: String) async -> Result<[String: Any]?, Error>
+func getUserInfo(fields: String) -> AnyPublisher<[String: Any]?, Error>
+func getUserInfo(fields: String) -> Observable<[String: Any]?>
+```
