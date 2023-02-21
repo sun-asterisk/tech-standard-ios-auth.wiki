@@ -128,6 +128,17 @@ auth.logout() { (result) in
 
 ### Login using provided credentials
 
+#### Diagrams
+
+```mermaid
+sequenceDiagram
+  participant iOSApp
+  participant Server
+  iOSApp->>+Server: login with credentials
+  Server-->>-iOSApp: sends response with token/user
+  iOSApp->>iOSApp: save token/user, update sign-in state
+```
+
 #### Declaration
 
 ```swift
