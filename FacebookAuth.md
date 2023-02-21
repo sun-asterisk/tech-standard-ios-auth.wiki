@@ -1,17 +1,41 @@
 A simple and efficient Swift library for Facebook Login in iOS. The class makes use of the FirebaseAuth and Facebook Login SDK for iOS to provide a user-friendly and customizable sign-in experience, while handling the authentication process in the background.
 
+## Features
 
-## Getting Started
+- Login Facebook and Firebase Authentication
+- Login Facebook
+- Logout Facebook and Firebase Authentication
+- Get the Facebook Access Token of the currently logged-in user
+- Fetches the user's information from Facebook
+- Sets the delegate for a given Facebook login button (with Firebase Authentication)
+- Sets the delegate for a given Facebook login button
+- Removes the delegate for a given Facebook login button
 
-These instructions will help you get started with integrating FacebookAuth into your iOS project.
+## Class diagram
 
-### Prerequisites
+```mermaid
+classDiagram
+    BaseAuth <|-- FacebookAuth
+    
+    class BaseAuth {
+    +SignInState state
+    +SignInMethod method
+    +resetSignInState()
+    +cleanUp()
+    }
 
-In order to use FacebookAuth, you will need to have a Facebook App and Developer Account. You can create one at [developers.facebook.com](https://developers.facebook.com/).
+    class FacebookAuth {
+    +Bool isLoggedIn
+    +AuthCredential? credential
+    +login()
+    +logout()
+    +getAccessToken()
+    +getUserInfo()
+    +link()
+    }
+```
 
-You will also need to add the Facebook Login SDK to your iOS project. You can do this by following the instructions at [facebook.com/docs/facebook-login/ios](https://developers.facebook.com/docs/facebook-login/ios).
-
-### Installation
+## Installation
 
 You can install FacebookAuth using Swift Package Manager by adding the following dependency to your `Package.swift` file:
 
@@ -19,11 +43,25 @@ You can install FacebookAuth using Swift Package Manager by adding the following
 .package(url: "https://github.com/{username}/FacebookAuth.git", from: "1.0.0")
 ```
 
+In case of using RxSwift:
+
+```Swift
+.package(url: "https://github.com/{username}/FacebookAuthRx.git", from: "1.0.0")
+```
+
 ## Usage
+
+### Prerequisites
+
+In order to use FacebookAuth, you will need to have a Facebook App and Developer Account. You can create one at [developers.facebook.com](https://developers.facebook.com/).
+
+You will also need to add the Facebook Login SDK to your iOS project. You can do this by following the instructions at [facebook.com/docs/facebook-login/ios](https://developers.facebook.com/docs/facebook-login/ios).
+
+### Example
 
 Here's an example of how you can use FacebookAuth to log in a user and retrieve their basic profile information:
 
-```Swift
+```swift
 import FacebookAuth
 
 let facebookAuth = FacebookAuth.shared
@@ -52,10 +90,12 @@ facebookAuth.getUserInfo(fields: "id, name, email") { result in
 
 You can also use the `logout()` method to log out the current user:
 
-```
+```swift
 if let error = facebookAuth.logout() {
     print("Failed to log out: \(error)")
 } else {
     print("Successfully logged out")
 }
 ```
+
+## Methods
