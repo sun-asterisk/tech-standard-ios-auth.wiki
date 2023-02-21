@@ -11,31 +11,14 @@ A simple and efficient Swift library for Facebook Login in iOS. The class makes 
 - Sets the delegate for a given Facebook login button
 - Removes the delegate for a given Facebook login button
 
-## Class diagram
-
-```mermaid
-classDiagram
-    BaseAuth <|-- FacebookAuth
-    
-    class BaseAuth {
-    +SignInState state
-    +SignInMethod method
-    +resetSignInState()
-    +cleanUp()
-    }
-
-    class FacebookAuth {
-    +Bool isLoggedIn
-    +AuthCredential? credential
-    +login()
-    +logout()
-    +getAccessToken()
-    +getUserInfo()
-    +link()
-    }
-```
-
 ## Installation
+
+### Requiment
+
+- iOS 13 and above
+- Swift 5.7 and above
+
+### Swift Package Manager
 
 You can install FacebookAuth using Swift Package Manager by adding the following dependency to your `Package.swift` file:
 
@@ -98,4 +81,74 @@ if let error = facebookAuth.logout() {
 }
 ```
 
-## Methods
+## Documentation
+
+### Class diagram
+
+```mermaid
+    classDiagram
+    BaseAuth <|-- FacebookAuth
+    
+    class BaseAuth {
+    +SignInState state
+    +SignInMethod method
+    +resetSignInState()
+    +cleanUp()
+    }
+
+    class FacebookAuth {
+    +Bool isLoggedIn
+    +AuthCredential? credential
+    +login(permissions, fields, viewController, completion)
+    +logout()
+    +getAccessToken()
+    +getUserInfo(fields, completion)
+    +setDelegate(for button, fields, loginCompletion, logoutCompletion)
+    +removeDelegate(for button)
+    }
+```
+
+---
+
+### Login Facebook and Firebase Authentication
+
+#### Sequence diagram
+
+```mermaid
+sequenceDiagram
+  participant iOSApp
+  participant Facebook
+  participant Firebase
+  iOSApp->>+Facebook: sends login request
+  Facebook-->>-iOSApp: sends response with token
+  iOSApp->>+Firebase: sends login request with Facebook credential
+  Firebase-->>-iOSApp: sends response with login result
+  iOSApp->>+Facebook: sends get user info request
+  Facebook-->>-iOSApp: sends response with user info
+  iOSApp->>iOSApp: updates sign-in state <br/> returns login result and user info
+```
+
+#### Declaration
+
+```
+func login(
+    permissions: [Permission],
+    fields: String,
+    viewController: UIViewController?,
+    completion: ((Result<(AuthDataResult, [String : Any]?), Error>) -> Void)? = nil
+)
+```
+
+#### Parameters
+
+- `permissions`: An array of `Permission` objects that specify the permissions the app is requesting from the user’s Facebook account.
+
+- `fields`: A comma-separated string of fields to be returned in the response from Facebook’s Graph API. ([Reference](https://developers.facebook.com/docs/graph-api/reference/v3.2/user))
+
+- `viewController`: An optional `UIViewController` object that is used to present the Facebook login screen.
+
+- `completion`: An optional closure that is called when the login process is completed. The completion handler takes a `Result` object, which contains either an `AuthDataResult` object and a dictionary of the fields returned for the user, or an error if the login failed.
+
+#### Discussion
+
+This function uses the Facebook SDK to initiate the login flow and presents the login dialog to the user. After the user grants the permissions, the function logs in to Firebase Authentication and retrieves the user’s auth data and additional fields and returns them in the completion handler. The completion handler is optional and will only be called if provided. The function should be called when the user wants to log in to the app using their Facebook account.
