@@ -51,7 +51,7 @@ dependencies: [
 
 ## Usage
 
-### Config delegate
+### Prerequisites
 
 Set a delegate for CredentialAuth:
 
@@ -94,7 +94,7 @@ Here's an example of how to use the CredentialAuth package:
 import CredentialAuth
 
 // initialize CredentialAuth
-let auth = CredentialAuth()
+let auth = CredentialAuth.shared
 
 // Login the user
 auth.login(credential: ["username": "user", "password": "pass"]) { (result) in
