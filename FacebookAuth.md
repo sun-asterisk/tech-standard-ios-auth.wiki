@@ -380,8 +380,6 @@ This function sets the delegate for the given button and allows for handling of 
 
 ### Removes the delegate for a given Facebook login button
 
-Removes the delegate for a given Facebook login button.
-
 #### Declaration
 
 ```swift
