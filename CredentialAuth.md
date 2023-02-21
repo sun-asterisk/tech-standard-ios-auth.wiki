@@ -8,6 +8,8 @@ CredentialAuth is a Swift package that provides a simple way to handle authentic
 - [Get the current authentication token](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#get-the-current-authentication-token)
 - [Get the current authenticated user](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#get-the-current-authenticated-user)
 
+## Class diagrams
+
 ```mermaid
 classDiagram
     BaseAuth <|-- CredentialAuth
