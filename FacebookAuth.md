@@ -38,7 +38,7 @@ In case of using RxSwift:
 
 In order to use FacebookAuth, you will need to have a Facebook App and Developer Account. You can create one at [developers.facebook.com](https://developers.facebook.com/).
 
-You will also need to add the Facebook Login SDK to your iOS project. You can do this by following the instructions at [facebook.com/docs/facebook-login/ios](https://developers.facebook.com/docs/facebook-login/ios).
+You will also need to [add the Facebook Login SDK to your iOS project](https://developers.facebook.com/docs/facebook-login/ios) and [configure Firebase](https://firebase.google.com/docs/ios/setup).
 
 ### Example
 
