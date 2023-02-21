@@ -13,6 +13,8 @@ CredentialAuth is a Swift package that provides a simple way to handle authentic
 ```mermaid
 classDiagram
     BaseAuth <|-- CredentialAuth
+    CredentialAuth --> AuthToken
+    CredentialAuth o-- CredentialAuthDelegate
     
     class BaseAuth {
     +SignInState state
@@ -23,10 +25,25 @@ classDiagram
     
     class CredentialAuth {
     +CredentialAuthDelegate? delegate
-    +login()
-    +logout()
+    +login(credential, completion)
+    +logout(credential, completion)
+    +getToken(checkTokenExpiration, completion)
     +getToken()
     +getUser()
+    }
+
+    class AuthToken {
+    <<interface>>
+    +String accessToken
+    +String refreshToken
+    +Date expiredDate
+    }
+
+    class CredentialAuthDelegate {
+    <<interface>>
+    +login(credential, success, failure)
+    +refreshToken(refreshToken, success, failure)
+    +logout(credential, success, failure)
     }
 
 ```
@@ -53,7 +70,7 @@ dependencies: [
 
 ### Prerequisites
 
-Set a delegate for CredentialAuth:
+Set a delegate for `CredentialAuth`:
 
 ```Swift
 final class AppDelegate: NSObject, UIApplicationDelegate {
