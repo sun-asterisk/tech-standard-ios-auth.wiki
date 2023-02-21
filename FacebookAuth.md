@@ -119,12 +119,13 @@ sequenceDiagram
   participant iOSApp
   participant Facebook
   participant Firebase
-  iOSApp->>+Facebook: sends login request
-  Facebook-->>-iOSApp: sends response with token
-  iOSApp->>+Firebase: sends login request with Facebook credential
-  Firebase-->>-iOSApp: sends response with login result
-  iOSApp->>+Facebook: sends get user info request
-  Facebook-->>-iOSApp: sends response with user info
+  iOSApp->>+Facebook: Request: login(permissions)
+  Facebook-->>-iOSApp: OK(token)
+  iOSApp->>iOSApp: create credential using Facebook token
+  iOSApp->>+Firebase: Request: login(credential)
+  Firebase-->>-iOSApp: OK(login result)
+  iOSApp->>+Facebook: Request: user info
+  Facebook-->>-iOSApp: OK(user info)
   iOSApp->>iOSApp: updates sign-in state <br/> returns login result and user info
 ```
 
