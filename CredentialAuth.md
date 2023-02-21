@@ -2,11 +2,31 @@ CredentialAuth is a Swift package that provides a simple way to handle authentic
 
 ## Features
 
-* Login using provided credentials
+* [Login using provided credentials](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#login-using-provided-credentials)
 * Logout the user
-* Get the current authentication token
+* Get the current authentication token (refresh token if it expires)
 * Get the current authenticated user
-* Refresh token when it expires
+
+```mermaid
+classDiagram
+    BaseAuth <|-- CredentialAuth
+    
+    class BaseAuth {
+    +SignInState state
+    +SignInMethod method
+    +resetSignInState()
+    +cleanUp()
+    }
+    
+    class CredentialAuth {
+    +CredentialAuthDelegate? delegate
+    +login()
+    +logout()
+    +getToken()
+    +getUser()
+    }
+
+```
 
 ## Installation
 
@@ -15,6 +35,14 @@ To install CredentialAuth using Swift Package Manager, add the following to your
 ```Swift
 dependencies: [
     .package(url: "https://github.com/<username>/CredentialAuth.git", from: "1.0.0")
+]
+```
+
+In case of using RxSwift:
+
+```Swift
+dependencies: [
+    .package(url: "https://github.com/<username>/CredentialAuthRx.git", from: "1.0.0")
 ]
 ```
 
@@ -95,3 +123,22 @@ auth.logout() { (result) in
     }
 }
 ```
+
+## Methods
+
+### Login using provided credentials
+
+#### Declaration
+
+```swift
+func login(credential: [String : Any], completion: ((Result<Void, Error>) -> Void)? = nil)
+```
+
+#### Parameters
+* `credential`: A dictionary with a `String` key and an `Any` value, which represents the user’s credentials for authentication.
+* `completion`: An optional closure is called when the operation is complete.
+
+#### Discussion
+The purpose of the function is to perform the login process using the provided credentials. If the authentication is successful, the completion closure will be called with a `Result` that has a `Void` value, indicating that the operation was successful. If the authentication fails, the completion closure will be called with a `Result` that has an `Error` value, indicating that the operation failed and providing information about the failure.
+
+The `completion` closure is optional and can be omitted if the caller does not need to be notified of the result of the authentication request.
