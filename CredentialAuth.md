@@ -40,6 +40,8 @@ dependencies: [
 Set a delegate for `CredentialAuth`:
 
 ```Swift
+import CredentialAuth
+
 final class AppDelegate: NSObject, UIApplicationDelegate {
     
     func application(
