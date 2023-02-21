@@ -167,3 +167,59 @@ func login(permissions: [Permission],
            fields: String,
            viewController: UIViewController?) -> Observable<(AuthDataResult, [String: Any]?)>
 ```
+
+--- 
+
+### Login Facebook
+
+#### Sequence diagram
+
+```mermaid
+sequenceDiagram
+  participant iOSApp
+  participant Facebook
+  iOSApp->>+Facebook: Request: login(permissions)
+  Facebook-->>-iOSApp: OK
+  iOSApp->>+Facebook: Request: user info
+  Facebook-->>-iOSApp: OK(user info)
+  iOSApp->>iOSApp: updates sign-in state <br/> returns user info
+```
+
+#### Declaration
+
+```swift
+func login(
+    permissions: [Permission],
+    fields: String,
+    viewController: UIViewController?,
+    completion: ((Result<[String : Any]?, Error>) -> Void)? = nil
+)
+```
+
+#### Parameters
+
+- `permissions`: An array of `Permission` objects that specify the permissions the app is requesting from the user’s Facebook account.
+
+- `fields`: A comma-separated string of fields to be returned in the response from Facebook’s Graph API. ([Reference](https://developers.facebook.com/docs/graph-api/reference/v3.2/user))
+
+- `viewController`: An optional `UIViewController` object that is used to present the Facebook login screen.
+
+- `completion`: An optional closure that is called when the login process is completed. The closure takes a single argument of type Result<[String: Any]?, Error>, where the .success case includes a dictionary of the fields returned for the user, and the .failure case contains an error object describing the failure.
+
+#### Discussion
+
+This function uses the Facebook SDK to initiate the login flow and presents the login dialog to the user. After the user grants the permissions, the function retrieves the user’s fields and returns them in the completion handler. The completion handler is optional and will only be called if provided. The function should be called when the user wants to log in to the app using their Facebook account.
+
+#### Overload methods
+
+```swift
+func login(permissions: [Permission],
+           fields: String,
+           viewController: UIViewController?) async -> Result<[String: Any]?, Error>
+func login(permissions: [Permission],
+           fields: String,
+           viewController: UIViewController?) -> AnyPublisher<[String: Any]?, Error>
+func login(permissions: [Permission],
+           fields: String,
+           viewController: UIViewController?) -> Observable<[String: Any]?>
+```
