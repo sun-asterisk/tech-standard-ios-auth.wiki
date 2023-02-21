@@ -8,9 +8,14 @@ CredentialAuth is a Swift package that provides a simple way to handle authentic
 - [Get the current authentication token](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#get-the-current-authentication-token)
 - [Get the current authenticated user](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#get-the-current-authenticated-user)
 
-
-
 ## Installation
+
+### Requiment
+
+- iOS 13 and above
+- Swift 5.7 and above
+
+### Swift Package Manager
 
 To install CredentialAuth using Swift Package Manager, add the following to your `Package.swift` file:
 
