@@ -5,7 +5,7 @@ CredentialAuth is a Swift package that provides a simple way to handle authentic
 - [Login using provided credentials](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#login-using-provided-credentials)
 - [Logout the user](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#logout-the-user)
 - [Get the current authentication token (refresh token if it expires)](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#get-the-current-authentication-token-refresh-token-if-it-expires)
-- Get the current authentication token
+- [Get the current authentication token](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#get-the-current-authentication-token)
 - Get the current authenticated user
 
 ```mermaid
@@ -250,3 +250,35 @@ func getToken(checkTokenExpiration: Bool = true) async -> Result<AuthToken, Erro
 func getToken(checkTokenExpiration: Bool = true) -> AnyPublisher<AuthToken, Error>
 func getToken(checkTokenExpiration: Bool = true) -> Observable<AuthToken>
 ```
+
+---
+
+### Get the current authentication token
+
+#### Sequence diagram
+
+```mermaid
+sequenceDiagram
+  participant iOSApp
+  iOSApp->>iOSApp: returns the saved token
+```
+
+#### Declaration
+
+```swift
+func getToken() -> AuthToken?
+```
+
+#### Declaration
+
+```swift
+func getToken() -> AuthToken?
+```
+
+#### Return Value
+
+An optional object conforming to the `AuthToken` protocol, return `nil` if no authentication token is available.
+
+#### Discussion
+
+The purpose of the function is to retrieve the authentication token, represented by a conforming type to the `AuthToken` protocol. The function returns the authentication token to the caller, which can then be used to make authenticated requests.
