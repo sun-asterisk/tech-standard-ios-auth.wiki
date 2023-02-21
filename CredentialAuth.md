@@ -2,10 +2,10 @@ CredentialAuth is a Swift package that provides a simple way to handle authentic
 
 ## Features
 
-* [Login using provided credentials](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#login-using-provided-credentials)
-* Logout the user
-* Get the current authentication token (refresh token if it expires)
-* Get the current authenticated user
+- [Login using provided credentials](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#login-using-provided-credentials)
+- [Logout the user](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#logout-the-user)
+- Get the current authentication token (refresh token if it expires)
+- Get the current authenticated user
 
 ```mermaid
 classDiagram
@@ -134,9 +134,9 @@ auth.logout() { (result) in
 sequenceDiagram
   participant iOSApp
   participant Server
-  iOSApp->>+Server: logins with credentials
+  iOSApp->>+Server: sends login request
   Server-->>-iOSApp: sends response with token/user
-  iOSApp->>iOSApp: saves token/user, updates sign-in state
+  iOSApp->>iOSApp: saves token/user <br/> updates sign-in state
 ```
 
 #### Declaration
@@ -146,18 +146,59 @@ func login(credential: [String : Any], completion: ((Result<Void, Error>) -> Voi
 ```
 
 #### Parameters
-* `credential`: A dictionary with a `String` key and an `Any` value, which represents the user’s credentials for authentication.
-* `completion`: An optional closure is called when the operation is complete.
+- `credential`: A dictionary with a `String` key and an `Any` value, which represents the user’s credentials for authentication.
+- `completion`: An optional closure is called when the operation is complete.
 
 #### Discussion
 The purpose of the function is to perform the login process using the provided credentials. If the authentication is successful, the completion closure will be called with a `Result` that has a `Void` value, indicating that the operation was successful. If the authentication fails, the completion closure will be called with a `Result` that has an `Error` value, indicating that the operation failed and providing information about the failure.
 
 The `completion` closure is optional and can be omitted if the caller does not need to be notified of the result of the authentication request.
 
-#### Overload
+#### Overload methods
 
 ```swift
 func login(credential: [String: Any]) async -> Result<Void, Error>
 func login(credential: [String: Any]) -> AnyPublisher<Void, Error>
 func login(credential: [String: Any]) -> Observable<Void>
+```
+
+---
+
+### Logout the user
+
+#### Diagrams
+
+```mermaid
+sequenceDiagram
+  participant iOSApp
+  participant Server
+  iOSApp->>+Server: sends logout request
+  Server-->>-iOSApp: sends response
+  iOSApp->>iOSApp: removes token/user <br/> updates sign-out state
+```
+
+#### Declaration
+
+```swift
+func logout(credential: [String : Any]? = nil, completion: ((Result<Void, Error>) -> Void)? = nil)
+```
+
+#### Return Value
+
+An `AnyPublisher` object, which emits value that indicates the success or failure of the logout operation.
+
+#### Parameters
+
+`credential`: An optional dictionary with a `String` key and an `Any` value, which represents the user’s credentials for logging out.
+
+#### Discussion
+
+The purpose of the function is to perform the logout process. If the logout is successful, the function will return with a `Result` that has a `Void` value, indicating that the operation was successful. If the logout fails, the function will return with a `Result` that has an `Error` value, indicating that the operation failed and providing information about the failure.
+
+#### Overload methods
+
+```swift
+func logout(credential: [String : Any]? = nil) async -> Result<Void, Error>
+func logout(credential: [String : Any]? = nil) -> AnyPublisher<Void, Error>
+func logout(credential: [String : Any]? = nil) -> Observable<Void>
 ```
