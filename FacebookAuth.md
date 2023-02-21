@@ -3,8 +3,8 @@ A simple and efficient Swift library for Facebook Login in iOS. The class makes 
 ## Features
 
 - [Login Facebook and Firebase Authentication](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#login-facebook-and-firebase-authentication)
-- Login Facebook
-- Logout Facebook and Firebase Authentication
+- [Login Facebook](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#login-facebook)
+- [Logout Facebook and Firebase Authentication](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#logout-facebook-and-firebase-authentication)
 - Get the Facebook Access Token of the currently logged-in user
 - Fetches the user's information from Facebook
 - Sets the delegate for a given Facebook login button (with Firebase Authentication)
@@ -223,3 +223,29 @@ func login(permissions: [Permission],
            fields: String,
            viewController: UIViewController?) -> Observable<[String: Any]?>
 ```
+
+---
+
+### Logout Facebook and Firebase Authentication
+
+#### Sequence diagram
+
+```mermaid
+sequenceDiagram
+  participant iOSApp
+  iOSApp->>iOSApp: logs out Facebook, Firebase <br/> updates sign-in state
+```
+
+#### Declaration
+
+```swift
+func logout() -> Error?
+```
+
+#### Return Value
+
+An optional `Error` object, which will be `nil` if the logout is successful, or contain an error message if there was a problem logging out.
+
+#### Discussion
+
+This function uses the Facebook SDK to log out the user from their Facebook account and clear the session data. It should be called when the user wants to log out from the app. This function will also clear the Firebase Authentication user if it was logged in using Facebook.
