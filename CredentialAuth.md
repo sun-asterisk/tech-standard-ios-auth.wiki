@@ -4,7 +4,8 @@ CredentialAuth is a Swift package that provides a simple way to handle authentic
 
 - [Login using provided credentials](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#login-using-provided-credentials)
 - [Logout the user](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#logout-the-user)
-- Get the current authentication token (refresh token if it expires)
+- [Get the current authentication token (refresh token if it expires)](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#get-the-current-authentication-token-refresh-token-if-it-expires)
+- Get the current authentication token
 - Get the current authenticated user
 
 ```mermaid
@@ -201,4 +202,51 @@ The purpose of the function is to perform the logout process. If the logout is s
 func logout(credential: [String : Any]? = nil) async -> Result<Void, Error>
 func logout(credential: [String : Any]? = nil) -> AnyPublisher<Void, Error>
 func logout(credential: [String : Any]? = nil) -> Observable<Void>
+```
+
+---
+
+### Get the current authentication token (refresh token if it expires)
+
+#### Diagrams
+
+```mermaid
+sequenceDiagram
+  participant iOSApp
+  participant Server
+  iOSApp->>iOSApp: gets and checks the expiration of the token
+  alt token not expired
+    iOSApp->>iOSApp: returns token
+  else toked expired
+    iOSApp->>+Server: sends refresh token request
+    Server-->>-iOSApp: sends response with token
+    iOSApp->>iOSApp: saves and returns token
+  end
+```
+
+#### Declaration
+
+```swift
+func getToken(
+    checkTokenExpiration: Bool = true,
+    completion: @escaping (Result<AuthToken, Error>) -> Void
+)
+```
+
+#### Parameters
+
+- `checkTokenExpiration`: A boolean value that indicates whether to check the expiration of the token. If `checkTokenExpiration` is set to `false`, then the function will always call the refresh token.
+
+- `completion`: A closure is called when the operation is complete.
+
+#### Discussion
+
+The purpose of the function is to retrieve the authentication token and pass the result of the operation to the caller using the completion closure. If the authentication token is available and valid, the function will pass the token to the caller as a `Result` with a value of `AuthToken`. If the authentication token is not available or has expired, the function may delegate the task of refreshing the token to another object, which would be responsible for retrieving a new token.
+
+#### Overload methods
+
+```swift
+func getToken(checkTokenExpiration: Bool = true) async -> Result<AuthToken, Error>
+func getToken(checkTokenExpiration: Bool = true) -> AnyPublisher<AuthToken, Error>
+func getToken(checkTokenExpiration: Bool = true) -> Observable<AuthToken>
 ```
