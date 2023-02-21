@@ -129,7 +129,7 @@ auth.logout() { (result) in
 
 ### Login using provided credentials
 
-#### Diagrams
+#### Sequence diagram
 
 ```mermaid
 sequenceDiagram
@@ -167,7 +167,7 @@ func login(credential: [String: Any]) -> Observable<Void>
 
 ### Logout the user
 
-#### Diagrams
+#### Sequence diagram
 
 ```mermaid
 sequenceDiagram
@@ -208,7 +208,7 @@ func logout(credential: [String : Any]? = nil) -> Observable<Void>
 
 ### Get the current authentication token (refresh token if it expires)
 
-#### Diagrams
+#### Sequence diagram
 
 ```mermaid
 sequenceDiagram
