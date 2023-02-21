@@ -5,7 +5,7 @@ A simple and efficient Swift library for Facebook Login in iOS. The class makes 
 - [Login Facebook and Firebase Authentication](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#login-facebook-and-firebase-authentication)
 - [Login Facebook](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#login-facebook)
 - [Logout Facebook and Firebase Authentication](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#logout-facebook-and-firebase-authentication)
-- Get the Facebook Access Token of the currently logged-in user
+- [Get the Facebook Access Token of the currently logged-in user](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#get-the-facebook-access-token-of-the-currently-logged-in-user)
 - Fetches the user's information from Facebook
 - Sets the delegate for a given Facebook login button (with Firebase Authentication)
 - Sets the delegate for a given Facebook login button
@@ -249,3 +249,29 @@ An optional `Error` object, which will be `nil` if the logout is successful, or 
 #### Discussion
 
 This function uses the Facebook SDK to log out the user from their Facebook account and clear the session data. It should be called when the user wants to log out from the app. This function will also clear the Firebase Authentication user if it was logged in using Facebook.
+
+---
+
+### Get the Facebook Access Token of the currently logged-in user
+
+#### Sequence diagram
+
+```mermaid
+sequenceDiagram
+  participant iOSApp
+  iOSApp->>iOSApp: returns saved Facebook access token
+```
+
+#### Declaration
+
+```swift
+func getAccessToken() -> AccessToken?
+```
+
+#### Return Value
+
+An `AccessToken` object, which holds the user’s access token. If the user is not logged in or the token is not available, it returns `nil`.
+
+#### Discussion
+
+This function is used to retrieve the user’s access token. The function should be called when the user is logged in successfully.
