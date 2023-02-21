@@ -8,45 +8,7 @@ CredentialAuth is a Swift package that provides a simple way to handle authentic
 - [Get the current authentication token](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#get-the-current-authentication-token)
 - [Get the current authenticated user](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#get-the-current-authenticated-user)
 
-## Class diagrams
 
-```mermaid
-classDiagram
-    BaseAuth <|-- CredentialAuth
-    CredentialAuth --> AuthToken
-    CredentialAuth o-- CredentialAuthDelegate
-    
-    class BaseAuth {
-    +SignInState state
-    +SignInMethod method
-    +resetSignInState()
-    +cleanUp()
-    }
-    
-    class CredentialAuth {
-    +CredentialAuthDelegate? delegate
-    +login(credential, completion)
-    +logout(credential, completion)
-    +getToken(checkTokenExpiration, completion)
-    +getToken()
-    +getUser()
-    }
-
-    class AuthToken {
-    <<interface>>
-    +String accessToken
-    +String refreshToken
-    +Date expiredDate
-    }
-
-    class CredentialAuthDelegate {
-    <<interface>>
-    +login(credential, success, failure)
-    +refreshToken(refreshToken, success, failure)
-    +logout(credential, success, failure)
-    }
-
-```
 
 ## Installation
 
@@ -142,6 +104,46 @@ auth.logout() { (result) in
         print("Logout failed with error: \(error)")
     }
 }
+```
+
+## Class diagrams
+
+```mermaid
+classDiagram
+    BaseAuth <|-- CredentialAuth
+    CredentialAuth --> AuthToken
+    CredentialAuth o-- CredentialAuthDelegate
+    
+    class BaseAuth {
+    +SignInState state
+    +SignInMethod method
+    +resetSignInState()
+    +cleanUp()
+    }
+    
+    class CredentialAuth {
+    +CredentialAuthDelegate? delegate
+    +login(credential, completion)
+    +logout(credential, completion)
+    +getToken(checkTokenExpiration, completion)
+    +getToken()
+    +getUser()
+    }
+
+    class AuthToken {
+    <<interface>>
+    +String accessToken
+    +String refreshToken
+    +Date expiredDate
+    }
+
+    class CredentialAuthDelegate {
+    <<interface>>
+    +login(credential, success, failure)
+    +refreshToken(refreshToken, success, failure)
+    +logout(credential, success, failure)
+    }
+
 ```
 
 ## Methods
