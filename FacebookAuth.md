@@ -6,10 +6,10 @@ A simple and efficient Swift library for Facebook Login in iOS. The class makes 
 - [Login Facebook](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#login-facebook)
 - [Logout Facebook and Firebase Authentication](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#logout-facebook-and-firebase-authentication)
 - [Get the Facebook Access Token of the currently logged-in user](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#get-the-facebook-access-token-of-the-currently-logged-in-user)
-- Fetches the user's information from Facebook
-- Sets the delegate for a given Facebook login button (with Firebase Authentication)
-- Sets the delegate for a given Facebook login button
-- Removes the delegate for a given Facebook login button
+- [Fetches the user's information from Facebook](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth/_edit#fetches-the-users-information-from-facebook)
+- [Sets the delegate for a given Facebook login button (with Firebase Authentication)](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#sets-the-delegate-for-a-given-facebook-login-button-with-firebase-authentication)
+- [Sets the delegate for a given Facebook login button](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#sets-the-delegate-for-a-given-facebook-login-button)
+- [Removes the delegate for a given Facebook login button](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/FacebookAuth#removes-the-delegate-for-a-given-facebook-login-button)
 
 ## Installation
 
@@ -317,3 +317,81 @@ func getUserInfo(fields: String) async -> Result<[String: Any]?, Error>
 func getUserInfo(fields: String) -> AnyPublisher<[String: Any]?, Error>
 func getUserInfo(fields: String) -> Observable<[String: Any]?>
 ```
+
+---
+
+### Sets the delegate for a given Facebook login button (with Firebase Authentication)
+
+#### Declaration
+
+```swift
+func setDelegate(
+    for button: FBLoginButton,
+    fields: String,
+    loginCompletion: ((Result<(AuthDataResult, [String : Any]?), Error>) -> Void)? = nil,
+    logoutCompletion: ((Error?) -> Void)? = nil
+)
+```
+
+#### Parameters
+
+- `button`: An instance of the `FBLoginButton` class that represents the button on which the delegate is set.
+
+- `fields`: A comma-separated string of fields to be returned in the response from Facebook’s Graph API. ([Reference](https://developers.facebook.com/docs/graph-api/reference/v3.2/user))
+
+- `loginCompletion`: A completion handler that gets called after a successful login and returns the user’s auth data and additional fields.
+
+- `logoutCompletion`: A completion handler that gets called after a successful logout and returns any error that might occur.
+
+## Discussion
+
+This function sets the delegate for the given button and allows for handling of login and logout events, returns user’s additional fields and also handles the Firebase Authentication. The completion handlers are optional and will only be called if provided.
+
+---
+
+### Sets the delegate for a given Facebook login button
+
+#### Declaration
+
+```swift
+func setDelegate(
+    for button: FBLoginButton,
+    fields: String,
+    loginCompletion: ((Result<[String : Any]?, Error>) -> Void)? = nil,
+    logoutCompletion: ((Error?) -> Void)? = nil
+)
+```
+
+#### Parameters
+
+- `button`: An instance of the `FBLoginButton` class that represents the button on which the delegate is set.
+
+- `fields`: A comma-separated string of fields to be returned in the response from Facebook’s Graph API. ([Reference](https://developers.facebook.com/docs/graph-api/reference/v3.2/user))
+
+- `loginCompletion`: A completion handler that gets called after a successful login and returns the user’s auth data and additional fields.
+
+- `logoutCompletion`: A completion handler that gets called after a successful logout and returns any error that might occur.
+
+#### Discussion
+
+This function sets the delegate for the given button and allows for handling of login and logout events, returns user’s additional fields. The completion handlers are optional and will only be called if provided.
+
+---
+
+### Removes the delegate for a given Facebook login button
+
+Removes the delegate for a given Facebook login button.
+
+#### Declaration
+
+```swift
+func removeDelegate(for button: FBLoginButton? = nil)
+```
+
+#### Parameters
+
+`button`: An instance of the `FBLoginButton` class that represents the button from which the delegate is to be removed, it is optional and if not provided it will remove the delegate from the current button.
+
+#### Discussion
+
+This function removes the delegate from the given button and stop handling the login/logout events. This function should be called when the button is no longer needed or when the user is logging out.
