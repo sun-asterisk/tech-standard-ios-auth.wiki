@@ -106,7 +106,9 @@ auth.logout() { (result) in
 }
 ```
 
-## Class diagrams
+## Documentation
+
+### Class diagram
 
 ```mermaid
 classDiagram
@@ -146,7 +148,7 @@ classDiagram
 
 ```
 
-## Methods
+---
 
 ### Login using provided credentials
 
