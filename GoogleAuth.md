@@ -100,6 +100,40 @@ if let error = GoogleAuth.shared.signOut() {
 
 ### Restores the previous sign-in session
 
+### Sequence diagram
+
+```mermaid
+sequenceDiagram
+  participant iOSApp
+  participant Google
+  iOSApp->>+ Google: Request: restore-previous-sign-in
+  Google-->>-iOSApp: OK(user)
+  iOSApp->>iOSApp: updates sign-in state <br/> returns user
+
+```
+
+#### Declaration
+
+```
+func restorePreviousSignIn(completion: ((Result<GIDGoogleUser, Error>) -> Void)? = nil)
+```
+
+#### Parameters
+
+`completion`: A closure that will be called with the result of the restore attempt. The closure takes in a `Result` type, which can either be a `GIDGoogleUser` on success or an `Error` on failure.
+
+#### Discussion
+
+This function can be used to restore a previous sign-in session for a user, and it provides a mechanism for handling both successful and failed restore attempts using a closure-based API.
+
+#### Overload methods
+
+```swift
+func restorePreviousSignIn() async -> Result<GIDGoogleUser, Error>
+func restorePreviousSignIn() -> AnyPublisher<GIDGoogleUser, Error>
+func restorePreviousSignIn() -> Observable<GIDGoogleUser>
+```
+
 ---
 
 ### Signs the user in with Google and Firebase Auth
