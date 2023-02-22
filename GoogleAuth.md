@@ -114,7 +114,7 @@ sequenceDiagram
 
 #### Declaration
 
-```
+```swift
 func restorePreviousSignIn(completion: ((Result<GIDGoogleUser, Error>) -> Void)? = nil)
 ```
 
@@ -137,6 +137,55 @@ func restorePreviousSignIn() -> Observable<GIDGoogleUser>
 ---
 
 ### Signs the user in with Google and Firebase Auth
+
+### Sequence diagram
+
+```mermaid
+sequenceDiagram
+  participant iOSApp
+  participant Google
+  participant Firebase
+  iOSApp->>iOSApp: check if Google has previous sign in
+  alt has previous sign in
+  iOSApp->>+ Google: Request: restore-previous-sign-in
+  Google-->>-iOSApp: OK(user)
+  else NOT has previous sign in
+  iOSApp->>iOSApp: present a sign-in view controller
+  iOSApp->>+ Google: Request: sign-in
+  Google-->>-iOSApp: OK(user)
+  end
+  iOSApp->>iOSApp: create credential from user
+  iOSApp->>+ Firebase: Request: sign-in(credential)
+  Firebase-->>-iOSApp: OK(result)
+  iOSApp->>iOSApp: updates sign-in state <br/> returns result and user
+```
+
+#### Declaration
+
+```swift
+func signIn(
+    presentingViewController: UIViewController? = nil,
+    completion: ((Result<(AuthDataResult?, GIDGoogleUser?), Error>) -> Void)? = nil
+)
+```
+
+#### Parameters
+
+- `presentingViewController`: The view controller to present the sign-in view controller from.
+
+- `completion`: A closure that will be called with the result of the sign-in attempt. The closure takes in a `Result` type, which can either be a tuple of `(AuthDataResult?, GIDGoogleUser?)` on success or an `Error` on failure.
+
+#### Discussion
+
+This function can be used to sign in a user with Google and Firebase Auth, and provides a mechanism for handling both successful and failed sign-in attempts using a closure-based API. Additionally, it also allows for presenting the sign-in view controller if needed.
+
+#### Overload methods
+
+```swift
+func signIn(presentingViewController: UIViewController? = nil) async -> Result<(AuthDataResult?, GIDGoogleUser?), Error>
+func signIn(presentingViewController: UIViewController? = nil) -> AnyPublisher<(AuthDataResult?, GIDGoogleUser?), Error>
+func signIn(presentingViewController: UIViewController? = nil) -> Observable<(AuthDataResult?, GIDGoogleUser?)>
+```
 
 ---
 
