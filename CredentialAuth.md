@@ -290,7 +290,11 @@ func getToken(checkTokenExpiration: Bool = true) -> Observable<AuthToken>
 ```mermaid
 sequenceDiagram
   participant iOSApp
-  iOSApp->>iOSApp: returns the saved token
+  alt token exists
+  iOSApp->>iOSApp: returns token
+  else token not exists
+  iOSApp->>iOSApp: returns nil
+  end
 ```
 
 #### Declaration
@@ -316,7 +320,11 @@ The purpose of the function is to retrieve the authentication token, represented
 ```mermaid
 sequenceDiagram
   participant iOSApp
-  iOSApp->>iOSApp: returns the saved user
+  alt user exists
+  iOSApp->>iOSApp: returns user
+  else user not exists
+  iOSApp->>iOSApp: returns nil
+  end
 ```
 
 #### Declaration
