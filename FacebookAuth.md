@@ -13,7 +13,7 @@ A simple and efficient Swift library for Facebook Login in iOS. The class makes 
 
 ## Installation
 
-### Requiment
+### Requirement
 
 - iOS 13 and above
 - Swift 5.7 and above
