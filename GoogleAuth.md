@@ -191,6 +191,80 @@ func signIn(presentingViewController: UIViewController? = nil) -> Observable<(Au
 
 ### Signs the user in with Google
 
+### Sequence diagram
+
+```mermaid
+sequenceDiagram
+  participant iOSApp
+  participant Google
+  iOSApp->>iOSApp: check if Google has previous sign in
+  alt has previous sign in
+  iOSApp->>+ Google: Request: restore-previous-sign-in
+  Google-->>-iOSApp: OK(user)
+  else NOT has previous sign in
+  iOSApp->>iOSApp: present a sign-in view controller
+  iOSApp->>+ Google: Request: sign-in
+  Google-->>-iOSApp: OK(user)
+  end
+  iOSApp->>iOSApp: updates sign-in state <br/> returns user
+```
+
+#### Declaration
+
+```swift
+func signIn(
+    presentingViewController: UIViewController? = nil,
+    completion: ((Result<GIDGoogleUser?, Error>) -> Void)? = nil
+)
+```
+
+#### Parameters
+
+- `presentingViewController`: The view controller to present the sign-in view controller from.
+
+- `completion`: A closure that will be called with the result of the sign-in attempt. The closure takes in a `Result` type, which can either be a `GIDGoogleUser` on success or an `Error` on failure.
+
+#### Discussion
+
+This function can be used to sign in a user with Google Sign-In, and provides a mechanism for handling both successful and failed sign-in attempts using a closure-based API. Additionally, it also allows for presenting the sign-in view controller if needed.
+
+#### Overload methods
+
+```swift
+func signIn(presentingViewController: UIViewController? = nil) async -> Result<GIDGoogleUser?, Error>
+func signIn(presentingViewController: UIViewController? = nil) -> AnyPublisher<GIDGoogleUser?, Error>
+func signIn(presentingViewController: UIViewController? = nil) -> Observable<GIDGoogleUser?>
+```
+
 ---
 
 ### Sign out Google and Firebase Auth
+
+### Sequence diagram
+
+```mermaid
+sequenceDiagram
+  participant iOSApp
+  iOSApp->>iOSApp: sign out Google
+  critical sign out Firebase Auth
+  iOSApp->>iOSApp: sign out Firebase
+  option sign out successfully
+  iOSApp->>iOSApp: update sign-in state <br/> return nil
+  option sign out failed
+  iOSApp->>iOSApp: return error
+  end
+```
+
+#### Declaration
+
+```swift
+func signOut() -> Error?
+```
+
+#### Return Value
+
+An error if there was a problem signing out, or `nil` if the sign-out was successful.
+
+#### Discussion
+
+This function is to provide a simple mechanism for signing out a user from both Google and Firebase Auth. This can be useful in scenarios where a user wants to log out of an application or switch to a different account.
