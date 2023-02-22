@@ -10,7 +10,7 @@ CredentialAuth is a Swift package that provides a simple way to handle authentic
 
 ## Installation
 
-### Requiment
+### Requirement
 
 - iOS 13 and above
 - Swift 5.7 and above
