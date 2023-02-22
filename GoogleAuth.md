@@ -2,10 +2,10 @@ GoogleAuth is a convenient and secure way to sign in to your iOS application usi
 
 ## Features
 
-- Restores the previous sign-in session
-- Signs the user in with Google and Firebase Auth
-- Signs the user in with Google
-- Sign out Google and Firebase Auth
+- [Restores the previous sign-in session](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/GoogleAuth#restores-the-previous-sign-in-session)
+- [Signs the user in with Google and Firebase Auth](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/GoogleAuth#signs-the-user-in-with-google-and-firebase-auth)
+- [Signs the user in with Google](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/GoogleAuth#signs-the-user-in-with-google)
+- [Sign out Google and Firebase Auth](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/GoogleAuth#sign-out-google-and-firebase-auth)
 
 ## Installation
 
@@ -63,11 +63,38 @@ GoogleAuth.shared.restorePreviousSignIn { result in
         print("Please sign in.")
     }
 }
+
+// Sign out
+if let error = GoogleAuth.shared.signOut() {
+    print("Failed to sign out: \(error)")
+} else {
+    print("Successfully signed out")
+}
 ```
 
 ## Documentation
 
 ### Class diagram
+
+```mermaid
+    classDiagram
+    BaseAuth <|-- GoogleAuth
+    
+    class BaseAuth {
+    +SignInState state
+    +SignInMethod method
+    +resetSignInState()
+    +cleanUp()
+    }
+
+    class GoogleAuth {
+    +AuthCredential? credential
+    +GIDGoogleUser? currentUser
+    +restorePreviousSignIn(completion)
+    +signIn(presentingViewController, completion)
+    +signOut()
+    }
+```
 
 ---
 
