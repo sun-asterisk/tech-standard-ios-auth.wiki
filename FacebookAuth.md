@@ -204,7 +204,7 @@ func login(
 
 - `viewController`: An optional `UIViewController` object that is used to present the Facebook login screen.
 
-- `completion`: An optional closure that is called when the login process is completed. The closure takes a single argument of type Result<[String: Any]?, Error>, where the .success case includes a dictionary of the fields returned for the user, and the .failure case contains an error object describing the failure.
+- `completion`: An optional closure that is called when the login process is completed. The closure takes a single argument of type `Result<[String: Any]?, Error>`, where the `.success` case includes a dictionary of the fields returned for the user, and the `.failure` case contains an error object describing the failure.
 
 #### Discussion
 
