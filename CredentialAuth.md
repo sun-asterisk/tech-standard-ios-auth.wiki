@@ -160,6 +160,10 @@ sequenceDiagram
   participant iOSApp
   participant Server
   iOSApp->>+Server: Request: login(credential)
+  break login fails
+  Server-->>iOSApp: Error(code)
+  iOSApp->>iOSApp: throws error
+  end
   Server-->>-iOSApp: OK(token/user)
   iOSApp->>iOSApp: saves token/user <br/> updates sign-in state
 ```
@@ -182,8 +186,13 @@ The `completion` closure is optional and can be omitted if the caller does not n
 #### Overload methods
 
 ```swift
+// Async/await
 func login(credential: [String: Any]) async -> Result<Void, Error>
+
+// Combine
 func login(credential: [String: Any]) -> AnyPublisher<Void, Error>
+
+// RxSwift
 func login(credential: [String: Any]) -> Observable<Void>
 ```
 
@@ -198,8 +207,12 @@ sequenceDiagram
   participant iOSApp
   participant Server
   iOSApp->>+Server: Request: logout(credential)
+  break logout fails
+  Server-->>iOSApp: Error(code)
+  iOSApp->>iOSApp: throws error
+  end
   Server-->>-iOSApp: OK
-  iOSApp->>iOSApp: removes token/user <br/> updates sign-out state
+  iOSApp->>iOSApp: removes token/user <br/> updates sign-in state
 ```
 
 #### Declaration
@@ -223,8 +236,13 @@ The purpose of the function is to perform the logout process. If the logout is s
 #### Overload methods
 
 ```swift
+// Async/await
 func logout(credential: [String : Any]? = nil) async -> Result<Void, Error>
+
+// Combine
 func logout(credential: [String : Any]? = nil) -> AnyPublisher<Void, Error>
+
+// RxSwift
 func logout(credential: [String : Any]? = nil) -> Observable<Void>
 ```
 
@@ -238,11 +256,15 @@ func logout(credential: [String : Any]? = nil) -> Observable<Void>
 sequenceDiagram
   participant iOSApp
   participant Server
-  iOSApp->>iOSApp: gets and checks the expiration of the token
+  iOSApp->>iOSApp: gets and checks the expiration of the saved token
   alt token not expired
     iOSApp->>iOSApp: returns token
   else toked expired
     iOSApp->>+Server: Request: refresh-token(refreshToken)
+    break refreshing token fails
+    Server-->>iOSApp: Error(code)
+    iOSApp->>iOSApp: throws error
+    end
     Server-->>-iOSApp: OK(token)
     iOSApp->>iOSApp: saves and returns token
   end
@@ -270,8 +292,13 @@ The purpose of the function is to retrieve the authentication token and pass the
 #### Overload methods
 
 ```swift
+// Async/await
 func getToken(checkTokenExpiration: Bool = true) async -> Result<AuthToken, Error>
+
+// Combine
 func getToken(checkTokenExpiration: Bool = true) -> AnyPublisher<AuthToken, Error>
+
+// RxSwift
 func getToken(checkTokenExpiration: Bool = true) -> Observable<AuthToken>
 ```
 
@@ -284,6 +311,7 @@ func getToken(checkTokenExpiration: Bool = true) -> Observable<AuthToken>
 ```mermaid
 sequenceDiagram
   participant iOSApp
+  iOSApp->>iOSApp: gets the saved token
   alt token exists
   iOSApp->>iOSApp: returns token
   else token not exists
@@ -314,6 +342,7 @@ The purpose of the function is to retrieve the authentication token, represented
 ```mermaid
 sequenceDiagram
   participant iOSApp
+  iOSApp->>iOSApp: gets the saved user
   alt user exists
   iOSApp->>iOSApp: returns user
   else user not exists
