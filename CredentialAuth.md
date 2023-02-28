@@ -257,6 +257,9 @@ sequenceDiagram
   participant iOSApp
   participant Server
   iOSApp->>iOSApp: gets and checks the expiration of the saved token
+  break token not existed
+  iOSApp->>iOSApp: throws error
+  end
   alt token not expired
     iOSApp->>iOSApp: returns token
   else toked expired
