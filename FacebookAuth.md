@@ -243,15 +243,15 @@ func login(permissions: [Permission],
 ```mermaid
 sequenceDiagram
   participant iOSApp
-  iOSApp->>iOSApp: log out Facebook
-  critical sign out Firebase Auth
-  iOSApp->>iOSApp: sign out Firebase
-  option sign out successfully
-  iOSApp->>iOSApp: update sign-in state <br/> return nil
-  option sign out failed
-  iOSApp->>iOSApp: return error
+  alt using Firebase
+  iOSApp->>iOSApp: signs out Firebase
+  break sign-out fails
+  iOSApp->>iOSApp: returns error
   end
-
+  iOSApp->>iOSApp: logs out Facebook <br/> returns nil
+  else 
+  iOSApp->>iOSApp: logs out Facebook <br/> returns nil
+  end
 ```
 
 #### Declaration
