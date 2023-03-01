@@ -118,11 +118,23 @@ sequenceDiagram
   participant Facebook
   participant Firebase
   iOSApp->>+Facebook: Request: login(permissions)
+  break login fails
+  Facebook-->>iOSApp: Error(code)
+  iOSApp->>iOSApp: throws error
+  end
   Facebook-->>-iOSApp: OK(token)
   iOSApp->>iOSApp: create credential using Facebook token
   iOSApp->>+Firebase: Request: login(credential)
+  break login fails
+  Firebase-->>iOSApp: Error(code)
+  iOSApp->>iOSApp: logout Facebook <br/> throws error
+  end
   Firebase-->>-iOSApp: OK(login result)
   iOSApp->>+Facebook: Request: user info
+  break getting user info fails
+  Facebook-->>iOSApp: Error(code)
+  iOSApp->>iOSApp: logout Facebook & Firebase <br/> throws error
+  end
   Facebook-->>-iOSApp: OK(user info)
   iOSApp->>iOSApp: updates sign-in state <br/> returns login result and user info
 ```
