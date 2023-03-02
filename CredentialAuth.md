@@ -120,6 +120,7 @@ classDiagram
     class BaseAuth {
     +SignInState state
     +SignInMethod method
+    +setSignInState()
     +resetSignInState()
     +cleanUp()
     }
@@ -146,7 +147,6 @@ classDiagram
     +refreshToken(refreshToken, success, failure)
     +logout(credential, success, failure)
     }
-
 ```
 
 ---
