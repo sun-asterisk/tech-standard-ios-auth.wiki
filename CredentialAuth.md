@@ -256,10 +256,11 @@ func logout(credential: [String : Any]? = nil) -> Observable<Void>
 sequenceDiagram
   participant iOSApp
   participant Server
-  iOSApp->>iOSApp: gets and checks the expiration of the saved token
+  iOSApp->>iOSApp: gets the saved token
   break token not existed
   iOSApp->>iOSApp: throws error
   end
+  iOSApp->>iOSApp: checks token's expiration
   alt token not expired
     iOSApp->>iOSApp: returns token
   else toked expired
