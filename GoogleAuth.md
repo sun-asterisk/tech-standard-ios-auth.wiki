@@ -81,6 +81,7 @@ if let error = GoogleAuth.shared.signOut() {
     class BaseAuth {
     +SignInState state
     +SignInMethod method
+    +setSignInState()
     +resetSignInState()
     +cleanUp()
     }
@@ -105,9 +106,12 @@ sequenceDiagram
   participant iOSApp
   participant Google
   iOSApp->>+ Google: Request: restore-previous-sign-in
+  break restoring fails
+  Google-->>iOSApp: Error(code)
+  iOSApp->>iOSApp: throws error
+  end
   Google-->>-iOSApp: OK(user)
   iOSApp->>iOSApp: updates sign-in state <br/> returns user
-
 ```
 
 #### Declaration
@@ -127,8 +131,13 @@ This function can be used to restore a previous sign-in session for a user, and 
 #### Overload methods
 
 ```swift
+// Async/await
 func restorePreviousSignIn() async -> Result<GIDGoogleUser, Error>
+
+// Combine
 func restorePreviousSignIn() -> AnyPublisher<GIDGoogleUser, Error>
+
+// RxSwift
 func restorePreviousSignIn() -> Observable<GIDGoogleUser>
 ```
 
@@ -143,17 +152,28 @@ sequenceDiagram
   participant iOSApp
   participant Google
   participant Firebase
-  iOSApp->>iOSApp: check if Google has previous sign in
-  alt has previous sign in
+  iOSApp->>iOSApp: checks if Google has previous sign in
+  alt having previous sign in
   iOSApp->>+ Google: Request: restore-previous-sign-in
+  break restoring fails
+  Google-->>iOSApp: Error(code)
+  iOSApp->>iOSApp: throws error
+  end
   Google-->>-iOSApp: OK(user)
-  else NOT has previous sign in
-  iOSApp->>iOSApp: present a sign-in view controller
+  else
   iOSApp->>+ Google: Request: sign-in
+  break signing in fails
+  Google-->>iOSApp: Error(code)
+  iOSApp->>iOSApp: throws error
+  end
   Google-->>-iOSApp: OK(user)
   end
-  iOSApp->>iOSApp: create credential from user
+  iOSApp->>iOSApp: creates credential from user
   iOSApp->>+ Firebase: Request: sign-in(credential)
+  break signing in fails
+  Firebase-->>iOSApp: Error(code)
+  iOSApp->>iOSApp: signs out Google <br/> throws error
+  end
   Firebase-->>-iOSApp: OK(result)
   iOSApp->>iOSApp: updates sign-in state <br/> returns result and user
 ```
@@ -180,8 +200,13 @@ This function can be used to sign in a user with Google and Firebase Auth, and p
 #### Overload methods
 
 ```swift
+// Async/await
 func signIn(presentingViewController: UIViewController? = nil) async -> Result<(AuthDataResult?, GIDGoogleUser?), Error>
+
+// Combine
 func signIn(presentingViewController: UIViewController? = nil) -> AnyPublisher<(AuthDataResult?, GIDGoogleUser?), Error>
+
+// RxSwift
 func signIn(presentingViewController: UIViewController? = nil) -> Observable<(AuthDataResult?, GIDGoogleUser?)>
 ```
 
@@ -195,13 +220,20 @@ func signIn(presentingViewController: UIViewController? = nil) -> Observable<(Au
 sequenceDiagram
   participant iOSApp
   participant Google
-  iOSApp->>iOSApp: check if Google has previous sign in
-  alt has previous sign in
+  iOSApp->>iOSApp: checks if Google has previous sign in
+  alt having previous sign in
   iOSApp->>+ Google: Request: restore-previous-sign-in
+  break restoring fails
+  Google-->>iOSApp: Error(code)
+  iOSApp->>iOSApp: throws error
+  end
   Google-->>-iOSApp: OK(user)
-  else NOT has previous sign in
-  iOSApp->>iOSApp: present a sign-in view controller
+  else
   iOSApp->>+ Google: Request: sign-in
+  break sigining fails
+  Google-->>iOSApp: Error(code)
+  iOSApp->>iOSApp: throws error
+  end
   Google-->>-iOSApp: OK(user)
   end
   iOSApp->>iOSApp: updates sign-in state <br/> returns user
@@ -229,8 +261,13 @@ This function can be used to sign in a user with Google Sign-In, and provides a 
 #### Overload methods
 
 ```swift
+// Async/await
 func signIn(presentingViewController: UIViewController? = nil) async -> Result<GIDGoogleUser?, Error>
+
+// Combine
 func signIn(presentingViewController: UIViewController? = nil) -> AnyPublisher<GIDGoogleUser?, Error>
+
+// RxSwift
 func signIn(presentingViewController: UIViewController? = nil) -> Observable<GIDGoogleUser?>
 ```
 
@@ -243,13 +280,14 @@ func signIn(presentingViewController: UIViewController? = nil) -> Observable<GID
 ```mermaid
 sequenceDiagram
   participant iOSApp
-  iOSApp->>iOSApp: sign out Google
-  critical sign out Firebase Auth
-  iOSApp->>iOSApp: sign out Firebase
-  option sign out successfully
-  iOSApp->>iOSApp: update sign-in state <br/> return nil
-  option sign out failed
-  iOSApp->>iOSApp: return error
+  alt using Firebase
+  iOSApp->>iOSApp: signs out Firebase
+  break sign-out fails
+  iOSApp->>iOSApp: returns error
+  end
+  iOSApp->>iOSApp: signs out Google <br/> returns nil
+  else 
+  iOSApp->>iOSApp: signs out Google <br/> returns nil
   end
 ```
 
