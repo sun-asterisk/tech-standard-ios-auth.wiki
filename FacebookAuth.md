@@ -90,6 +90,7 @@ if let error = facebookAuth.logout() {
     class BaseAuth {
     +SignInState state
     +SignInMethod method
+    +setSignInState()
     +resetSignInState()
     +cleanUp()
     }
@@ -123,17 +124,17 @@ sequenceDiagram
   iOSApp->>iOSApp: throws error
   end
   Facebook-->>-iOSApp: OK(token)
-  iOSApp->>iOSApp: create credential using Facebook token
+  iOSApp->>iOSApp: creates credential using Facebook token
   iOSApp->>+Firebase: Request: login(credential)
   break login fails
   Firebase-->>iOSApp: Error(code)
-  iOSApp->>iOSApp: logout Facebook <br/> throws error
+  iOSApp->>iOSApp: logs out Facebook <br/> throws error
   end
   Firebase-->>-iOSApp: OK(login result)
   iOSApp->>+Facebook: Request: user info
   break getting user info fails
   Facebook-->>iOSApp: Error(code)
-  iOSApp->>iOSApp: logout Facebook & Firebase <br/> throws error
+  iOSApp->>iOSApp: logs out Facebook <br/> logs out Firebase <br/> throws error
   end
   Facebook-->>-iOSApp: OK(user info)
   iOSApp->>iOSApp: updates sign-in state <br/> returns login result and user info
@@ -167,12 +168,17 @@ This function uses the Facebook SDK to initiate the login flow and presents the 
 #### Overload methods
 
 ```swift
+// Async/await
 func login(permissions: [Permission],
            fields: String,
            viewController: UIViewController?) async -> Result<(AuthDataResult, [String: Any]?), Error>
+
+// Combine
 func login(permissions: [Permission],
            fields: String,
            viewController: UIViewController?) -> AnyPublisher<(AuthDataResult, [String: Any]?), Error>
+
+// RxSwift
 func login(permissions: [Permission],
            fields: String,
            viewController: UIViewController?) -> Observable<(AuthDataResult, [String: Any]?)>
@@ -189,8 +195,16 @@ sequenceDiagram
   participant iOSApp
   participant Facebook
   iOSApp->>+Facebook: Request: login(permissions)
+  break login fails
+  Facebook-->>iOSApp: Error(code)
+  iOSApp->>iOSApp: throws error
+  end
   Facebook-->>-iOSApp: OK
   iOSApp->>+Facebook: Request: get-user-info
+  break getting user info fails
+  Facebook-->>iOSApp: Error(code)
+  iOSApp->>iOSApp: logs out Facebook <br/> throws error
+  end
   Facebook-->>-iOSApp: OK(user info)
   iOSApp->>iOSApp: updates sign-in state <br/> returns user info
 ```
@@ -223,12 +237,17 @@ This function uses the Facebook SDK to initiate the login flow and presents the 
 #### Overload methods
 
 ```swift
+// Async/await
 func login(permissions: [Permission],
            fields: String,
            viewController: UIViewController?) async -> Result<[String: Any]?, Error>
+
+// Combine
 func login(permissions: [Permission],
            fields: String,
            viewController: UIViewController?) -> AnyPublisher<[String: Any]?, Error>
+
+// RxSwift
 func login(permissions: [Permission],
            fields: String,
            viewController: UIViewController?) -> Observable<[String: Any]?>
