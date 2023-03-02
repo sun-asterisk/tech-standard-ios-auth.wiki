@@ -354,8 +354,13 @@ This function uses the Facebook SDK to make a request to the Facebook Graph API 
 #### Overload methods
 
 ```swift
+// Async/await
 func getUserInfo(fields: String) async -> Result<[String: Any]?, Error>
+
+// Combine
 func getUserInfo(fields: String) -> AnyPublisher<[String: Any]?, Error>
+
+// RxSwift
 func getUserInfo(fields: String) -> Observable<[String: Any]?>
 ```
 
