@@ -263,7 +263,7 @@ sequenceDiagram
   iOSApp->>iOSApp: checks token's expiration
   alt token not expired
     iOSApp->>iOSApp: returns token
-  else toked expired
+  else token expired
     iOSApp->>+Server: Request: refresh-token(refreshToken)
     break refreshing token fails
     Server-->>iOSApp: Error(code)
