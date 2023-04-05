@@ -2,11 +2,13 @@ CredentialAuth is a Swift package that provides a simple way to handle authentic
 
 ## Features
 
-- [Login using provided credentials](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#login-using-provided-credentials)
-- [Logout the user](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#logout-the-user)
-- [Get the current authentication token (refresh token if it expires)](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#get-the-current-authentication-token-refresh-token-if-it-expires)
-- [Get the current authentication token](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#get-the-current-authentication-token)
-- [Get the current authenticated user](https://github.com/sun-asterisk/tech-standard-ios-auth/wiki/CredentialAuth#get-the-current-authenticated-user)
+- [Login using provided credentials](#login-using-provided-credentials)
+- [Logout the user](#logout-the-user)
+- [Get the current authentication token (refresh token if it expires)](#get-the-current-authentication-token-refresh-token-if-it-expires)
+- [Get the current authentication token](#get-the-current-authentication-token)
+- [Get the current authenticated user](#get-the-current-authenticated-user)
+- [Authenticate a user using biometrics](#authenticate-a-user-using-biometrics)
+- [Logs a user in using biometrics](#logs-a-user-in-using-biometrics)
 
 ## Installation
 
@@ -132,6 +134,8 @@ classDiagram
     +getToken(checkTokenExpiration, completion)
     +getToken()
     +getUser()
+    +authenticateWithBiometrics(reason, completion)
+    +loginWithBiometrics(reason, completion)
     }
 
     class AuthToken {
@@ -367,3 +371,81 @@ The saved user that conforms to the `Codable` protocol.
 #### Discussion
 
 The purpose of the function is to retrieve the saved user information. If a user has been saved, the function returns the saved user as an optional `Codable` object. If a user has not been saved, the function returns `nil`.
+
+---
+
+### Authenticate a user using biometrics
+#### Declaration
+
+```swift
+func authenticateWithBiometrics(reason: String, completion: @escaping (Result<Void, Error>) -> Void)
+```
+
+#### Parameters
+
+- `reason`: A string parameter that describes the reason for the biometric authentication request.
+- `completion`: A closure parameter that takes a `Result` object as an argument. The closure will be called asynchronously with the success or failure of the authentication process.
+
+#### Overload methods
+
+```swift
+// Async/await
+func authenticateWithBiometrics(reason: String) async -> Result<Void, Error>
+
+// Combine
+func authenticateWithBiometrics(reason: String) -> AnyPublisher<Void, Error>
+
+// RxSwift
+func authenticateWithBiometrics(reason: String) -> Observable<Void>
+```
+
+---
+
+### Logs a user in using biometrics
+#### Sequence diagram
+
+```mermaid
+sequenceDiagram
+  participant iOSApp
+  participant Server
+  iOSApp->>iOSApp: gets the saved token
+  break token not exists
+  iOSApp->>iOSApp: thows noAccessToken error
+  end
+  iOSApp->>iOSApp: authenticate with biometrics
+  break authentication<br/> fails
+  iOSApp->>iOSApp: throws error
+  end
+  iOSApp->>+Server: Request: refresh-token(refreshToken)
+  break refreshing token fails
+  Server-->>iOSApp: Error(code)
+  iOSApp->>iOSApp: throws error
+  end
+  Server-->>-iOSApp: OK(token)
+  iOSApp->>iOSApp: saves token <br/> updates sign-in state
+```
+
+#### Declaration
+```swift
+func loginWithBiometrics(
+    reason: String,
+    completion: ((Result<Void, Error>) -> Void)? = nil
+)
+```
+
+#### Parameters
+- `reason`: A string parameter that describes the reason for the biometric authentication request.
+- `completion`: An optional closure that takes a `Result` object as an argument. The closure will be called asynchronously with the success or failure of the login process.
+
+#### Overload methods
+
+```swift
+// Async/await
+func loginWithBiometrics(reason: String) async -> Result<Void, Error>
+
+// Combine
+func loginWithBiometrics(reason: String) -> AnyPublisher<Void, Error>
+
+// RxSwift
+func loginWithBiometrics(reason: String) -> Observable<Void>
+```
