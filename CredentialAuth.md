@@ -129,6 +129,8 @@ classDiagram
     
     class CredentialAuth {
     +CredentialAuthDelegate? delegate
+    +Bool usingBiometrics
+    +Bool canLoginWithBiometrics
     +login(credential, completion)
     +logout(credential, completion)
     +getToken(checkTokenExpiration, completion)
